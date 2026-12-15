@@ -15,6 +15,11 @@ def validate(text):
         raise ValueError("entry must be a single line")
     if text != text.strip():
         raise ValueError("entry must have no leading or trailing whitespace")
+    words = text.split()
+    if not 1 <= len(words) <= 25:
+        raise ValueError("entry must be 1..25 words, got %d" % len(words))
+    if not text.endswith("."):
+        raise ValueError("entry must end with a period")
     for phrase in PHRASES:
         if phrase not in text:
             raise ValueError("entry missing required phrase: %r" % phrase)
